@@ -35,3 +35,31 @@ document.querySelectorAll(".video-link").forEach((link) => {
     frame.focus();
   });
 });
+
+const photoViewer = document.querySelector(".photo-viewer");
+
+if (photoViewer && typeof photoViewer.showModal === "function") {
+  const enlargedPhoto = photoViewer.querySelector("img");
+  const photoTitle = photoViewer.querySelector("#photo-viewer-title");
+  const closePhoto = photoViewer.querySelector("button");
+
+  document.querySelectorAll(".photo-zoom").forEach((link) => {
+    link.addEventListener("click", (event) => {
+      if (event.ctrlKey || event.metaKey || event.shiftKey || event.altKey) return;
+      event.preventDefault();
+
+      const original = link.querySelector("img");
+      photoTitle.textContent = original.alt;
+      enlargedPhoto.alt = original.alt;
+      enlargedPhoto.src = link.href;
+      photoViewer.showModal();
+      closePhoto.focus();
+    });
+  });
+
+  photoViewer.addEventListener("click", (event) => {
+    if (event.target === photoViewer) photoViewer.close();
+  });
+
+  photoViewer.addEventListener("close", () => enlargedPhoto.removeAttribute("src"));
+}
